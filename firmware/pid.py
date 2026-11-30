@@ -1,0 +1,15 @@
+class PID:
+    """Pengendali PID sederhana."""
+
+    def __init__(self, kp, ki, kd, out_min=-1.0, out_max=1.0):
+        self.kp, self.ki, self.kd = kp, ki, kd
+        self.out_min, self.out_max = out_min, out_max
+        self.integral = 0.0
+        self.prev_error = 0.0
+
+    def update(self, setpoint, measured, dt):
+        error = setpoint - measured
+        self.integral += error * dt
+        derivative = (error - self.prev_error) / dt
+        self.prev_error = error
+        return self.kp * error + self.ki * self.integral + self.kd * derivative
